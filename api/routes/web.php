@@ -7,6 +7,7 @@ Route::get('/', function () {
     return response()->json([
         'service' => 'KodePromo REST API',
         'version' => 'v1',
+                                    'platform' => 'Azure App Service (PaaS)',
         'health_check' => url('/health'),
     ]);
 });
