@@ -1,13 +1,13 @@
-﻿services:
+services:
   db:
     image: mysql:8.0
     container_name: kodepromo-db
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+      MYSQL_ROOT_PASSWORD: "${DB_ROOT_PASSWORD:?isi DB_ROOT_PASSWORD di file .env}"
       MYSQL_DATABASE: ${DB_DATABASE:-kodepromo}
       MYSQL_USER: ${DB_USERNAME:-kodepromo_user}
-      MYSQL_PASSWORD: ${DB_PASSWORD:-ubah_password_di_env_lokal}
+      MYSQL_PASSWORD: "${DB_PASSWORD:?isi DB_PASSWORD di file .env}"
     ports:
       - "${DB_HOST_PORT:-3307}:3306"
     volumes:
@@ -28,7 +28,7 @@
     environment:
       APP_NAME: ${APP_NAME:-KodePromo}
       APP_ENV: ${APP_ENV:-production}
-      APP_KEY: ${APP_KEY:-base64:dGVzdGtleXRoYXRpc2JhczY0ZW5jb2RlZDMyYnl0ZXM=}
+      APP_KEY: "${APP_KEY:?isi APP_KEY di file .env}"
       APP_DEBUG: ${APP_DEBUG:-false}
       APP_TIMEZONE: ${APP_TIMEZONE:-Asia/Jakarta}
       APP_URL: ${APP_URL:-http://localhost:8000}
@@ -37,7 +37,7 @@
       DB_PORT: 3306
       DB_DATABASE: ${DB_DATABASE:-kodepromo}
       DB_USERNAME: ${DB_USERNAME:-kodepromo_user}
-      DB_PASSWORD: ${DB_PASSWORD:-ubah_password_di_env_lokal}
+      DB_PASSWORD: "${DB_PASSWORD:?isi DB_PASSWORD di file .env}"
     ports:
       - "8000:8000"
     depends_on:
