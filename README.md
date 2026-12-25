@@ -11,7 +11,7 @@ Repository Tugas Besar 1 Mata Kuliah Komputasi Awan / DevOps (Studi Kasus **K08 
 
 ## Tim Pengembang & Pembagian Peran
 - **Tech Lead / Backend:** Mubarak Subkhi Muhidin
-- **DevOps Engineer:** ahmad nur abid
+- **DevOps Engineer:** Ahmad Nur Abid
 - **Container Engineer:** gevira
 - **QA Engineer & Tech Writer:** Anjelli Tria Yuliandani
 
