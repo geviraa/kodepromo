@@ -83,8 +83,7 @@ pipeline {
                     set "PATH=%DOCKER_BIN%;%PATH%"
                     set DOCKERHUB_USERNAME=%DOCKERHUB_USER%
                     set IMAGE_TAG=%BUILD_NUMBER%-%GIT_SHORT_COMMIT%
-                    docker-compose -f %COMPOSE_FILE% pull
-                    docker-compose -f %COMPOSE_FILE% up -d --remove-orphans
+                    docker-compose -f %COMPOSE_FILE% up -d --remove-orphans --pull never
                 """
             }
         }
